@@ -88,3 +88,8 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
+
+  fonts:
+    - family: maa
+      fonts:
+      - asset: font/maaja ver 1.00.ttf

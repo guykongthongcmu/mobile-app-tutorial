@@ -11,11 +11,16 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Flutter Demo',
+      title: 'Pattama World',
       theme: ThemeData(
+        fontFamily: 'maa',
+        colorScheme: .fromSeed(
+          seedColor: const Color.fromARGB(255, 107, 156, 146),
+        ),
         primarySwatch: Colors.blue,
       ),
       home: const MyHomePage(title: 'Pattama Shop'),
+      debugShowCheckedModeBanner: false,
     );
   }
 }
@@ -61,12 +66,16 @@ class _MyHomePageState extends State<MyHomePage> {
     );
   }
 
-Widget priceTextField(){
+Widget priceTextField(String text, TextEditingController control){
   return TextField(
-    controller: price,
+    controller: control,
+    style: const TextStyle(
+      fontFamily: 'maa'
+    ),
     decoration: InputDecoration(
     border: OutlineInputBorder(),
-    labelText: "price per item"
+    labelText: "text",
+    labelStyle: const TextStyle(fontFamily: 'maa')
   ),
   keyboardType: TextInputType.number,
   inputFormatters: <TextInputFormatter>[
