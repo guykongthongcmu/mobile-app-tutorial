@@ -26,7 +26,7 @@ class MyApp extends StatelessWidget {
 }
 
 class MyHomePage extends StatefulWidget {
-  const MyHomePage({Key? key, required this.title}) : super(key:key);
+  const MyHomePage({Key? key, required this.title}) : super(key: key);
 
   final String title;
 
@@ -53,100 +53,112 @@ class _MyHomePageState extends State<MyHomePage> {
         padding: const EdgeInsets.all(8.0),
         child: Column(
           children: [
-            priceTextField(),
+            Text(
+              'Pattama Shop',
+              style: TextStyle(
+                fontSize: 40,
+                fontWeight: FontWeight.bold,
+                fontStyle: FontStyle.italic,
+                backgroundColor: const Color.fromARGB(255, 196, 240, 219),
+                color: Colors.cyan,
+              ),
+            ),
+            Image.asset("assets/lisa.PNG", height: 150),
+            SizedBox(height: 20),
+            priceTextField("Price", price),
             amountTextField(),
             calculateButton(),
             showTotalText(),
             receiveTextField(),
             changeCalculateButton(),
-            showChangeText()
+            showChangeText(),
           ],
         ),
       ),
     );
   }
 
-Widget priceTextField(String text, TextEditingController control){
-  return TextField(
-    controller: control,
-    style: const TextStyle(
-      fontFamily: 'maa'
-    ),
-    decoration: InputDecoration(
-    border: OutlineInputBorder(),
-    labelText: "text",
-    labelStyle: const TextStyle(fontFamily: 'maa')
-  ),
-  keyboardType: TextInputType.number,
-  inputFormatters: <TextInputFormatter>[
-    FilteringTextInputFormatter.digitsOnly,
-  ],
-  );
-}
+  Widget priceTextField(String text, TextEditingController control) {
+    return TextField(
+      controller: control,
+      style: const TextStyle(fontFamily: 'maa'),
+      decoration: InputDecoration(
+        border: OutlineInputBorder(),
+        labelText: "text",
+        labelStyle: const TextStyle(fontFamily: 'maa'),
+      ),
+      keyboardType: TextInputType.number,
+      inputFormatters: <TextInputFormatter>[
+        FilteringTextInputFormatter.digitsOnly,
+      ],
+    );
+  }
 
-Widget amountTextField() {
-  return TextField(
-    controller: amount,
-    decoration: InputDecoration(
-    border: OutlineInputBorder(),
-    labelText: "amount of items"
-    ),
-    keyboardType: TextInputType.number,
-    inputFormatters: <TextInputFormatter>[
-      FilteringTextInputFormatter.digitsOnly,
-    ],
-  );
-}
+  Widget amountTextField() {
+    return TextField(
+      controller: amount,
+      decoration: InputDecoration(
+        border: OutlineInputBorder(),
+        labelText: "amount of items",
+      ),
+      keyboardType: TextInputType.number,
+      inputFormatters: <TextInputFormatter>[
+        FilteringTextInputFormatter.digitsOnly,
+      ],
+    );
+  }
 
-Widget calculateButton() {
-  return ElevatedButton(
-    onPressed: () {
-      if (price.text.isNotEmpty && amount.text.isNotEmpty) {
-        setState(() {
-          total = double.parse(price.text) * double.parse(amount.text);
-        });
-      }
-    }, child: Text("Calculate Total"));
-}
-
-Widget showTotalText() {
-  return Text("total: $total Baht");
-}
-
-Widget receiveTextField() {
-  return TextField(
-    controller: receiveMoney,
-    decoration: InputDecoration(
-      border: OutlineInputBorder(),
-      labelText: "get money"
-    ),
-    keyboardType: TextInputType.number,
-    inputFormatters: <TextInputFormatter>[
-      FilteringTextInputFormatter.digitsOnly,
-    ]
-  );
-}
-
-Widget changeCalculateButton() {
-  return ElevatedButton(
-    onPressed: () {
-      if (receiveMoney.text.isNotEmpty) {
-        double received = double.parse(receiveMoney.text);
-        if (received < total) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text("money is not enough")),
-          );
-        } else {
+  Widget calculateButton() {
+    return ElevatedButton(
+      onPressed: () {
+        if (price.text.isNotEmpty && amount.text.isNotEmpty) {
           setState(() {
-            changeMoney = received - total;
+            total = double.parse(price.text) * double.parse(amount.text);
           });
         }
-      }
-    }, child: Text("Calculate Change"));
-}
+      },
+      child: Text("Calculate Total"),
+    );
+  }
 
-Widget showChangeText() {
-  return Text("change : $changeMoney Baht");
-}
+  Widget showTotalText() {
+    return Text("total: $total Baht");
+  }
 
+  Widget receiveTextField() {
+    return TextField(
+      controller: receiveMoney,
+      decoration: InputDecoration(
+        border: OutlineInputBorder(),
+        labelText: "get money",
+      ),
+      keyboardType: TextInputType.number,
+      inputFormatters: <TextInputFormatter>[
+        FilteringTextInputFormatter.digitsOnly,
+      ],
+    );
+  }
+
+  Widget changeCalculateButton() {
+    return ElevatedButton(
+      onPressed: () {
+        if (receiveMoney.text.isNotEmpty) {
+          double received = double.parse(receiveMoney.text);
+          if (received < total) {
+            ScaffoldMessenger.of(context)
+                .showSnackBar(SnackBar(content: Text("money is not enough")));
+          } else {
+            setState(() {
+              changeMoney = received - total;
+            });
+          }
+        }
+      },
+      child: Text("Calculate Change"),
+    );
+  }
+
+  Widget showChangeText() {
+    return Text("change : $changeMoney Baht");
+  }
 }
